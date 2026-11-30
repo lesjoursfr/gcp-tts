@@ -15,8 +15,7 @@
 			"env": {
 				"TTS_GCP_CREDENTIALS": "${workspaceFolder}/config/tts-gcp-credentials.json",
 				"TTS_GCP_BUCKET": "tests-gcp-tts",
-				"DEBUG": "gcp-tts:*",
-				"NODE_OPTIONS": "--loader=ts-node/esm"
+				"DEBUG": "gcp-tts:*"
 			}
 		}
 	]

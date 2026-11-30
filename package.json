@@ -26,14 +26,14 @@
 	"type": "module",
 	"scripts": {
 		"freshlock": "rm -rf node_modules/ && rm .yarn/install-state.gz && rm yarn.lock && yarn",
-		"update-voices": "TTS_GCP_CREDENTIALS=config/tts-gcp-credentials.json ts-node update-voices.ts",
+		"update-voices": "TTS_GCP_CREDENTIALS=config/tts-gcp-credentials.json tsx update-voices.ts",
 		"eslint-check": "eslint",
 		"eslint-fix": "eslint --fix",
 		"prettier-check": "prettier --check .",
 		"prettier-fix": "prettier --write .",
 		"tsc-check": "tsc --noEmit",
 		"build": "tsc -p tsconfig.build.json",
-		"test": "TTS_GCP_CREDENTIALS=config/tts-gcp-credentials.json TTS_GCP_BUCKET=tests-gcp-tts NODE_OPTIONS='--loader=ts-node/esm' mocha"
+		"test": "TTS_GCP_CREDENTIALS=config/tts-gcp-credentials.json TTS_GCP_BUCKET=tests-gcp-tts mocha"
 	},
 	"dependencies": {
 		"@google-cloud/storage": "^9.0.0",
@@ -54,11 +54,18 @@
 		"globals": "17.14.0",
 		"mocha": "12.0.3",
 		"prettier": "3.10.1",
-		"ts-node": "10.9.2",
+		"tsx": "4.23.15",
 		"typescript": "6.0.3",
 		"typescript-eslint": "8.73.0"
 	},
+	"allowScripts": {
+		"esbuild": true,
+		"protobufjs": true
+	},
 	"dependenciesMeta": {
+		"esbuild": {
+			"built": true
+		},
 		"protobufjs": {
 			"built": true
 		}
